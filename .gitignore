@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+dist/
+TestResults/
+
+# Dependencies
+node_modules/
+
+# Local settings
+.vs/
+*.user
+.env
+.claude/settings.local.json
