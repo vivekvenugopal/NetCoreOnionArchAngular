@@ -7,9 +7,10 @@ import { ConfirmationDialogComponent } from '../../../Shared/PopupDialogs/Confir
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-employee-list',
-  templateUrl: './employee-list.component.html',
-  styleUrls: ['./employee-list.component.css']
+    selector: 'app-employee-list',
+    templateUrl: './employee-list.component.html',
+    styleUrls: ['./employee-list.component.css'],
+    standalone: false
 })
 export class EmployeeListComponent implements OnInit {
 

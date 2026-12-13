@@ -9,9 +9,10 @@ import { CustomValidators, CrossFieldErrorMatcher } from '../../../Shared/Valida
 
 
 @Component({
-  selector: 'app-skill-dialog',
-  templateUrl: './skill-dialog.component.html',
-  styleUrls: []
+    selector: 'app-skill-dialog',
+    templateUrl: './skill-dialog.component.html',
+    styleUrls: [],
+    standalone: false
 })
 export class SkillDialogComponent {
 

@@ -7,9 +7,10 @@ import { AlertDialogComponent } from '@shared/PopupDialogs/alert-dialog/alert-di
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-login-page',
-  templateUrl: './login-page.component.html',
-  styleUrls: ['./login-page.component.css']
+    selector: 'app-login-page',
+    templateUrl: './login-page.component.html',
+    styleUrls: ['./login-page.component.css'],
+    standalone: false
 })
 export class LoginPageComponent implements OnInit {
   loginForm: UntypedFormGroup;
