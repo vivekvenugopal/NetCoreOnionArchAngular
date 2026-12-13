@@ -27,12 +27,12 @@ namespace Migrations
                 .Build();
             string ConnectionString = configuration.GetConnectionString("DemoDbContext");
             var optionsBuilder = new DbContextOptionsBuilder<DemoDbContext>();
-            // The seed data in DemoDbContext uses DateTime.Now, so the model differs on every build and
+            // The seed data in DemoDbContext uses DateTime.UtcNow, so the model differs on every build and
             // EF Core 9+ would always report pending model changes and refuse to apply migrations.
             // Changing the seed data would need a new migration, so the warning is ignored here, at design time only.
             optionsBuilder.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
             optionsBuilder.
-            UseMySQL(ConnectionString
+            UseNpgsql(ConnectionString
             , b => b.MigrationsAssembly("Migrations"));
 
             return new DemoDbContext(optionsBuilder.Options);

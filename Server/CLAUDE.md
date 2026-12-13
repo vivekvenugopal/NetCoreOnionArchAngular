@@ -1,12 +1,12 @@
 # Backend
 
-ASP.NET Core Web API, EF Core and MySQL in an onion architecture. All projects target .NET 10 (`net10.0`). The SDK is pinned in the root `global.json`.
+ASP.NET Core Web API, EF Core and PostgreSQL in an onion architecture. All projects target .NET 10 (`net10.0`). The SDK is pinned in the root `global.json`.
 
 ## Commands
 Run from the repository root.
 - Build: `dotnet build Server/Demo.sln`
 - Test: `dotnet test Server/Demo.sln`. This needs the .NET 10 runtime.
-- Run: `dotnet run --project Demo.API` from `Server/`. It serves http://localhost:5000 and needs MySQL, and the environment variable `AppSettings__TokenOptions__SecretKey` set to a random value of at least 32 characters (the API refuses to start otherwise; never commit the value).
+- Run: `dotnet run --project Demo.API` from `Server/`. It serves http://localhost:5000 and needs PostgreSQL, and the environment variable `AppSettings__TokenOptions__SecretKey` set to a random value of at least 32 characters (the API refuses to start otherwise; never commit the value).
 
 The connection string and CORS origins are read from `appsettings.json` only. `appsettings.Development.json` does not override them (see `ApplicationManagement.cs`).
 

@@ -32,10 +32,10 @@ namespace Demo.DAL {
       //Seeding super admin data
       modelBuilder.Entity<User> ().HasData (new User {
         Id = 1, FirstName = "SuperAdmin", LastName = "SuperAdmin", CreatedBy = 1, IsSuperAdmin = true,
-          CreatedDate = DateTime.Now, Email = "", UserName = "SuperAdmin", IsActive = true
+          CreatedDate = DateTime.UtcNow, Email = "", UserName = "SuperAdmin", IsActive = true
       });
       modelBuilder.Entity<UserPassword> ().HasData (new UserPassword {
-        Id = 1,  CreatedBy = 1, CreatedDate = DateTime.Now, UserId = 1,
+        Id = 1,  CreatedBy = 1, CreatedDate = DateTime.UtcNow, UserId = 1,
         Password = "2fb98c46650e0684addfdd1684376af49cf7103836397c0cc688075bd7dc4b74", 
         HashSalt ="b773faade04c9d5ef57ba05c67d728ec"
       });
@@ -75,7 +75,7 @@ namespace Demo.DAL {
     }
     protected override void OnConfiguring (DbContextOptionsBuilder optionsBuilder) {
       string connectionString = ApplicationManagement.ConnectionString;
-      optionsBuilder.UseMySQL (connectionString);
+      optionsBuilder.UseNpgsql (connectionString);
     }
 
     public DbSet<User> Users { get; set; }

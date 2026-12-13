@@ -4,6 +4,9 @@ using Demo.DAL;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+
+#nullable disable
 
 namespace Migrations.Migrations
 {
@@ -14,34 +17,51 @@ namespace Migrations.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.4-servicing-10062");
+                .HasAnnotation("ProductVersion", "10.0.16")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("Demo.Model.Employee", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.Property<string>("Address");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<long>("CreatedBy");
+                    b.Property<string>("Address")
+                        .HasColumnType("text");
 
-                    b.Property<DateTime>("CreatedDate");
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<DateTime?>("DOB");
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("DateOfJoining");
+                    b.Property<DateTime?>("DOB")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Email");
+                    b.Property<DateTime>("DateOfJoining")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("EmployeeId");
+                    b.Property<string>("Email")
+                        .HasColumnType("text");
 
-                    b.Property<string>("FirstName");
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("text");
 
-                    b.Property<string>("LastName");
+                    b.Property<string>("FirstName")
+                        .HasColumnType("text");
 
-                    b.Property<long?>("UpdatedBy");
+                    b.Property<string>("LastName")
+                        .HasColumnType("text");
 
-                    b.Property<DateTime?>("UpdatedDate");
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
@@ -51,23 +71,34 @@ namespace Migrations.Migrations
             modelBuilder.Entity("Demo.Model.Skill", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("CreatedBy");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<DateTime>("CreatedDate");
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<long?>("EmployeeId");
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime?>("EndDate");
+                    b.Property<long?>("EmployeeId")
+                        .HasColumnType("bigint");
 
-                    b.Property<DateTime>("StartDate");
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Technology");
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<long?>("UpdatedBy");
+                    b.Property<string>("Technology")
+                        .HasColumnType("text");
 
-                    b.Property<DateTime?>("UpdatedDate");
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
@@ -79,29 +110,43 @@ namespace Migrations.Migrations
             modelBuilder.Entity("Demo.Model.User", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("ActiveUser");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<long>("CreatedBy");
+                    b.Property<int>("ActiveUser")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("CreatedDate");
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<string>("Email");
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("FirstName");
+                    b.Property<string>("Email")
+                        .HasColumnType("text");
 
-                    b.Property<int>("InternalUser");
+                    b.Property<string>("FirstName")
+                        .HasColumnType("text");
 
-                    b.Property<string>("LastName");
+                    b.Property<int>("InternalUser")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("SuperAdmin");
+                    b.Property<string>("LastName")
+                        .HasColumnType("text");
 
-                    b.Property<long?>("UpdatedBy");
+                    b.Property<int>("SuperAdmin")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime?>("UpdatedDate");
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<string>("UserName");
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -113,7 +158,7 @@ namespace Migrations.Migrations
                             Id = 1L,
                             ActiveUser = 1,
                             CreatedBy = 1L,
-                            CreatedDate = new DateTime(2020, 8, 2, 12, 51, 49, 358, DateTimeKind.Local).AddTicks(9940),
+                            CreatedDate = new DateTime(2026, 12, 13, 9, 28, 14, 443, DateTimeKind.Utc).AddTicks(6960),
                             Email = "",
                             FirstName = "SuperAdmin",
                             InternalUser = 0,
@@ -126,21 +171,31 @@ namespace Migrations.Migrations
             modelBuilder.Entity("Demo.Model.UserPassword", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("CreatedBy");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<DateTime>("CreatedDate");
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<string>("HashSalt");
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Password");
+                    b.Property<string>("HashSalt")
+                        .HasColumnType("text");
 
-                    b.Property<long?>("UpdatedBy");
+                    b.Property<string>("Password")
+                        .HasColumnType("text");
 
-                    b.Property<DateTime?>("UpdatedDate");
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("UserId");
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
@@ -153,7 +208,7 @@ namespace Migrations.Migrations
                         {
                             Id = 1L,
                             CreatedBy = 1L,
-                            CreatedDate = new DateTime(2020, 8, 2, 12, 51, 49, 361, DateTimeKind.Local).AddTicks(777),
+                            CreatedDate = new DateTime(2026, 12, 13, 9, 28, 14, 445, DateTimeKind.Utc).AddTicks(8653),
                             HashSalt = "b773faade04c9d5ef57ba05c67d728ec",
                             Password = "2fb98c46650e0684addfdd1684376af49cf7103836397c0cc688075bd7dc4b74",
                             UserId = 1L
@@ -163,27 +218,40 @@ namespace Migrations.Migrations
             modelBuilder.Entity("Demo.Model.UserRegistration", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Activated");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<long>("CreatedBy");
+                    b.Property<int>("Activated")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("CreatedDate");
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<string>("Email");
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("FirstName");
+                    b.Property<string>("Email")
+                        .HasColumnType("text");
 
-                    b.Property<int>("InternalUser");
+                    b.Property<string>("FirstName")
+                        .HasColumnType("text");
 
-                    b.Property<string>("LastName");
+                    b.Property<int>("InternalUser")
+                        .HasColumnType("integer");
 
-                    b.Property<long?>("UpdatedBy");
+                    b.Property<string>("LastName")
+                        .HasColumnType("text");
 
-                    b.Property<DateTime?>("UpdatedDate");
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
 
-                    b.Property<string>("UserName");
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -196,6 +264,8 @@ namespace Migrations.Migrations
                         .WithMany("Skills")
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Employee");
                 });
 
             modelBuilder.Entity("Demo.Model.UserPassword", b =>
@@ -203,7 +273,15 @@ namespace Migrations.Migrations
                     b.HasOne("Demo.Model.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Demo.Model.Employee", b =>
+                {
+                    b.Navigation("Skills");
                 });
 #pragma warning restore 612, 618
         }
