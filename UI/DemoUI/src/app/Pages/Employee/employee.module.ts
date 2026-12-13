@@ -7,9 +7,8 @@ import { SkillDialogComponent } from './create-employee/skill-dialog.component';
 import { EmployeeListComponent } from './employee-list/employee-list.component';
 
 @NgModule({
-  declarations: [CreateEmployeeComponent, SkillDialogComponent, EmployeeListComponent],
-  imports: [SharedModule],
-  exports: [CreateEmployeeComponent, EmployeeListComponent],
-  entryComponents: [SkillDialogComponent]
+    declarations: [CreateEmployeeComponent, SkillDialogComponent, EmployeeListComponent],
+    imports: [SharedModule],
+    exports: [CreateEmployeeComponent, EmployeeListComponent]
 })
 export class EmployeeModule { }

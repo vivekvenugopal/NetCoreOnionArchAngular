@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthenticationService } from '@service/authentication.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Route } from '@angular/compiler/src/core';
 import { ConfirmationDialogComponent } from '@shared/PopupDialogs/ConfirmDialog/ConfirmationDialog.component';
 import { MatDialog } from '@angular/material/dialog';
 

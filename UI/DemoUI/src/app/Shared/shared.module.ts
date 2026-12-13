@@ -10,25 +10,23 @@ import { AlertDialogComponent } from './PopupDialogs/alert-dialog/alert-dialog.c
 import { LoadingOverlayComponent } from './Controls/loading-overlay/loading-overlay.component';
 
 @NgModule({
-  declarations: [
-    ConfirmationDialogComponent,
-    AlertDialogComponent, LoadingOverlayComponent],
+    declarations: [
+        ConfirmationDialogComponent,
+        AlertDialogComponent, LoadingOverlayComponent
+    ],
     imports: [
-    AngularMaterialsModule,
-    CommonModule
+        AngularMaterialsModule,
+        CommonModule
     ],
-  exports: [
-    CommonModule,
-    AngularMaterialsModule,
-    FormsModule,
-    ReactiveFormsModule,
-    BrowserModule,
-    RouterModule,
-    HttpClientModule,
-    LoadingOverlayComponent],
-    entryComponents: [
-      ConfirmationDialogComponent,
-      AlertDialogComponent
-    ],
+    exports: [
+        CommonModule,
+        AngularMaterialsModule,
+        FormsModule,
+        ReactiveFormsModule,
+        BrowserModule,
+        RouterModule,
+        HttpClientModule,
+        LoadingOverlayComponent
+    ]
 })
 export class SharedModule { }

@@ -12,21 +12,19 @@ import { BrowserModule } from '@angular/platform-browser';
 import { EmployeeListComponent } from './Employee/employee-list/employee-list.component';
 
 @NgModule({
-  declarations: [
-    MainLayoutComponent,
-    LoginPageComponent,
-    UserListComponent,
-    LoginLayoutComponent
-  ],
-  imports: [
-    SharedModule,
-  ],
-  providers: [
-  ],
-  exports: [
-    EmployeeModule,
-    MainLayoutComponent
-  ],
-  entryComponents: [EmployeeListComponent]
+    declarations: [
+        MainLayoutComponent,
+        LoginPageComponent,
+        UserListComponent,
+        LoginLayoutComponent
+    ],
+    imports: [
+        SharedModule,
+    ],
+    providers: [],
+    exports: [
+        EmployeeModule,
+        MainLayoutComponent
+    ]
 })
 export class PageModule { }
