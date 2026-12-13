@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Hosting;
 using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 using Demo.APIModel;
@@ -17,8 +18,8 @@ namespace Demo.API.Utils
     {
         private readonly RequestDelegate _next;
         private readonly ILoggerManager _logger;
-        private readonly IHostingEnvironment _env;
-        public ExceptionMiddleware (RequestDelegate next, ILoggerManager logger, IHostingEnvironment env) {
+        private readonly IWebHostEnvironment _env;
+        public ExceptionMiddleware (RequestDelegate next, ILoggerManager logger, IWebHostEnvironment env) {
             _logger = logger;
             _next = next;
             _env = env;
@@ -33,7 +34,7 @@ namespace Demo.API.Utils
             }
         }
 
-        private static Task HandleExceptionAsync (HttpContext context, Exception exception, IHostingEnvironment envr) {
+        private static Task HandleExceptionAsync (HttpContext context, Exception exception, IWebHostEnvironment envr) {
             context.Response.ContentType = "application/json";
             DemoAPIException utiliexcep = null;
             if(exception is DemoAPIException)
