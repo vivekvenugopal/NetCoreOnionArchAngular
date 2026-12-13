@@ -19,7 +19,8 @@ You review changes written by someone else. Find problems that matter, and show 
 4. Run the build and tests yourself where possible. Do not rely on reported results.
 
 ## Check
-- **Requirement:** every acceptance criterion is met, and nothing unrelated was added.
+- **Requirement:** every acceptance criterion is met.
+- **Scope:** every change is asked for by the issue or needed to make it work. Report anything extra as at least `should-fix`, with removal as the suggested fix, even if it is well written.
 - **Correctness:** nulls, empty lists, missing records, errors, dates and time zones, and data loss on update.
 - **API contract:** each field's JSON name and type match between `Server/Demo.APIModel` and `UI/DemoUI/src/app/model`. JSON uses the C# names in PascalCase unless `[JsonProperty]` renames them. Compare them field by field when either side changed.
 - **Layers:** thin controllers, rules in services, data access through repositories, and no entities returned from the API.
