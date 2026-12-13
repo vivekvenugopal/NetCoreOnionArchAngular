@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, ViewChild } from '@angular/core';
 import { ErrorStateMatcher } from '@angular/material/core';
-import { MatDialogClose, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
+import { MatLegacyDialogClose as MatDialogClose, MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from '@angular/material/legacy-dialog';
+import { MatLegacyPaginator as MatPaginator } from '@angular/material/legacy-paginator';
 import { UntypedFormGroup, UntypedFormBuilder,FormControl, Validators, AbstractControl, FormGroupDirective, NgForm } from '@angular/forms';
 import { SkillSet } from '../../../model/Employee';
 import { ValidatorErrorMessage } from '../../../Shared/Validators/ValidatorErrorMessage';

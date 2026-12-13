@@ -1,8 +1,8 @@
 import { Component, OnInit, SimpleChanges } from '@angular/core';
 import { Employee } from '@model/Employee';
 import { EmployeeService } from '@service/employee.service';
-import { MatDialog } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
+import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
 import { ConfirmationDialogComponent } from '../../../Shared/PopupDialogs/ConfirmDialog/ConfirmationDialog.component';
 import { Router } from '@angular/router';
 
