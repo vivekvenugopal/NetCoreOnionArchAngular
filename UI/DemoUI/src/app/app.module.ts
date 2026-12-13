@@ -8,7 +8,7 @@ import { PageModule } from './Pages/page.module';
 import {   BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { JwtInterceptor } from '@service/jwt-interceptor.service';
 import { ErrorInterceptor } from '@service/error-interceptor.service';
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { AngularMaterialsModule } from '@shared/angular-material.module';
 
 @NgModule({
@@ -23,6 +23,7 @@ import { AngularMaterialsModule } from '@shared/angular-material.module';
     AppRoutingModule
   ],
   providers: [
+    provideHttpClient(withInterceptorsFromDi()),
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true }
   ],
