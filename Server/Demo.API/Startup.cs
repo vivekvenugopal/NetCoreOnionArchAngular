@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Demo.DAL;
@@ -28,6 +29,10 @@ namespace Demo.API
 {
     public class Startup
     {
+        // HS256 needs a key of at least 256 bits (32 bytes).
+        public const int MinimumSecretKeyLength = 32;
+        public const string SecretKeySettingName = "AppSettings__TokenOptions__SecretKey";
+
         readonly string allowedOrigins = "_allowedOrigins";
         public Startup(IConfiguration configuration)
         {
@@ -40,7 +45,7 @@ namespace Demo.API
         public void ConfigureServices(IServiceCollection services)
         {
             AddCorsUrls(services);
-            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2).AddJsonOptions(options =>
+            services.AddControllers().AddNewtonsoftJson(options =>
             {
                 options.SerializerSettings.ContractResolver
                     = new Newtonsoft.Json.Serialization.DefaultContractResolver();
@@ -52,31 +57,24 @@ namespace Demo.API
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP reques pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
-            if (env.IsDevelopment())
-            {
-               // app.UseDeveloperExceptionPage();
-            }
-            else
+            app.UseMiddleware<ExceptionMiddleware>();
+            if (!env.IsDevelopment())
             {
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
                 //moved for PROD
                 app.UseHttpsRedirection();
             }
-            app.UseMiddleware<ExceptionMiddleware>();
+            app.UseRouting();
             app.UseCors(allowedOrigins);
             app.UseAuthentication();
-
-            //set API Route
-            app.UseMvc(routes =>
+            app.UseAuthorization();
+            app.UseEndpoints(endpoints =>
             {
-                routes.MapRoute("default", "{controller=Home}/{action=Index}/{id?}");
+                endpoints.MapControllers();
             });
-            
-           
-
         }
         private void RegisterDependencies(IServiceCollection services)
         {
@@ -100,12 +98,35 @@ namespace Demo.API
                 });
             });
         }
+
+        /// <summary>
+        /// Stops the application with a clear message when the signing key is missing, too short or contains
+        /// characters that ASCII encoding would lose.
+        /// The key itself is never included in the message.
+        /// </summary>
+        public static byte[] GetSigningKey(string secretKey)
+        {
+            if (string.IsNullOrEmpty(secretKey))
+                throw new InvalidOperationException(
+                    $"The token signing key is not configured. Set the environment variable {SecretKeySettingName} to a random value of at least {MinimumSecretKeyLength} characters.");
+
+            if (secretKey.Any(c => c <= ' ' || c > '~'))
+                throw new InvalidOperationException(
+                    $"The token signing key contains spaces or characters outside printable ASCII. Set the environment variable {SecretKeySettingName} to a random value of letters, digits and symbols.");
+
+            var key = Encoding.ASCII.GetBytes(secretKey);
+            if (key.Length < MinimumSecretKeyLength)
+                throw new InvalidOperationException(
+                    $"The token signing key is too short ({key.Length} bytes). It must be at least {MinimumSecretKeyLength} bytes. Set the environment variable {SecretKeySettingName} to a longer random value.");
+            return key;
+        }
+
         private void AddJWTTokenAuthentication(IServiceCollection services){
             var appSettingsSection = Configuration.GetSection("AppSettings");
             services.Configure<AppSettingsModel>(appSettingsSection);
 
             var appSettings = appSettingsSection.Get<AppSettingsModel>();
-            var key = Encoding.ASCII.GetBytes(appSettings.TokenOptions.SecretKey);
+            var key = GetSigningKey(appSettings?.TokenOptions?.SecretKey);
             services.AddAuthentication(x =>
             {
                 x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -126,7 +147,7 @@ namespace Demo.API
                           });
                        }
                          return Task.CompletedTask;
- 
+
                     },
                     OnTokenValidated = context =>
                     {
@@ -154,6 +175,6 @@ namespace Demo.API
             if(isSuperAdmin != null)
                 UserStateManagement.IsSuperAdmin = Convert.ToBoolean(isSuperAdmin.Value);
         }
-      
+
     }
 }

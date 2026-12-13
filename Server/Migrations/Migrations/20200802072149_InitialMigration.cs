@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using MySql.EntityFrameworkCore.Metadata;
 
 namespace Migrations.Migrations
 {
@@ -12,7 +13,8 @@ namespace Migrations.Migrations
                 columns: table => new
                 {
                     Id = table.Column<long>(nullable: false)
-                        .Annotation("MySQL:AutoIncrement", true),
+                        .Annotation("MySQL:AutoIncrement", true)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     UpdatedDate = table.Column<DateTime>(nullable: true),
                     UpdatedBy = table.Column<long>(nullable: true),
                     CreatedBy = table.Column<long>(nullable: false),
@@ -35,7 +37,8 @@ namespace Migrations.Migrations
                 columns: table => new
                 {
                     Id = table.Column<long>(nullable: false)
-                        .Annotation("MySQL:AutoIncrement", true),
+                        .Annotation("MySQL:AutoIncrement", true)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     UpdatedDate = table.Column<DateTime>(nullable: true),
                     UpdatedBy = table.Column<long>(nullable: true),
                     CreatedBy = table.Column<long>(nullable: false),
@@ -57,7 +60,8 @@ namespace Migrations.Migrations
                 columns: table => new
                 {
                     Id = table.Column<long>(nullable: false)
-                        .Annotation("MySQL:AutoIncrement", true),
+                        .Annotation("MySQL:AutoIncrement", true)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     UpdatedDate = table.Column<DateTime>(nullable: true),
                     UpdatedBy = table.Column<long>(nullable: true),
                     CreatedBy = table.Column<long>(nullable: false),
@@ -80,7 +84,8 @@ namespace Migrations.Migrations
                 columns: table => new
                 {
                     Id = table.Column<long>(nullable: false)
-                        .Annotation("MySQL:AutoIncrement", true),
+                        .Annotation("MySQL:AutoIncrement", true)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     UpdatedDate = table.Column<DateTime>(nullable: true),
                     UpdatedBy = table.Column<long>(nullable: true),
                     CreatedBy = table.Column<long>(nullable: false),
@@ -106,7 +111,8 @@ namespace Migrations.Migrations
                 columns: table => new
                 {
                     Id = table.Column<long>(nullable: false)
-                        .Annotation("MySQL:AutoIncrement", true),
+                        .Annotation("MySQL:AutoIncrement", true)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     UpdatedDate = table.Column<DateTime>(nullable: true),
                     UpdatedBy = table.Column<long>(nullable: true),
                     CreatedBy = table.Column<long>(nullable: false),

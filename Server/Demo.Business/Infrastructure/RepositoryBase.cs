@@ -51,7 +51,7 @@ namespace Demo.Business.InfraStructure {
             return _dbSet.Find(id);
         }
         public Task<T> SelectByIdAsync (long id) {
-            return _dbSet.FindAsync (id);
+            return _dbSet.FindAsync (id).AsTask ();
         }
         public T SelectOne (Expression<Func<T, bool>> where) {
             return _dbSet.Where (where).Include(_dataContext.GetIncludePaths(typeof(T))).FirstOrDefault();

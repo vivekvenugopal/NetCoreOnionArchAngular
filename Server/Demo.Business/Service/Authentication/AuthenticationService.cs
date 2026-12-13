@@ -57,6 +57,8 @@ namespace Demo.Business.Service {
                 return false;
 
             if (user.IsInternalUser) {
+                if (!OperatingSystem.IsWindows ())
+                    throw new PlatformNotSupportedException ("Active Directory authentication is only supported on Windows.");
                 using (PrincipalContext pc = new PrincipalContext (ContextType.Domain, "ustr.com")) {
                     byte[] data = Convert.FromBase64String (password);
                     string decodedPassword = Encoding.UTF8.GetString (data);
@@ -95,6 +97,8 @@ namespace Demo.Business.Service {
         }
         public User GetADUserDetails (string userName) {
             return SendTestUser(); // Comment this out when active directory is being used
+            if (!OperatingSystem.IsWindows ())
+                throw new PlatformNotSupportedException ("Active Directory lookup is only supported on Windows.");
             User user = new User ();
             using (var context = new PrincipalContext (ContextType.Domain, "your domin name")) {
                 var ADUser = UserPrincipal.FindByIdentity (context, userName);

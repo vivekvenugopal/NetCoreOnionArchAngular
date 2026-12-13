@@ -1,5 +1,5 @@
 # Onion Architecture With .net core webapi, EF Core and Angular UI(Angular Material), MySQL
-This is a project that will help you easily kickstart your .net core project with Onion architecture. The project containes .net core 2.2 as 
+This is a project that will help you easily kickstart your .net core project with Onion architecture. The project contains .NET 10 as 
 server side
 with Angular UI using angular material and MySQL as backend. EF Core code first approach is used with Generic Repository And Unit Of Work 
 Pattern.
@@ -11,7 +11,7 @@ Anybody using this project can skip all these areas in your project and will sav
 * Have a general idea about onion architecture. There are lot of materials in the internet regarding the same
 * EF core code first approach
 * Angular  6, Angular Material
-* Have dotnet core sdk installed in your machine. dotnet core 2.2 or higher
+* Have the latest .NET 10 SDK (10.0.100 is the minimum) installed in your machine. Servers need the latest .NET 10 runtime patch.
 
 ## Getting started
 To get started with the project follow the below steps
@@ -20,10 +20,17 @@ On the main folder which has the solution file (Server/Demo.sln) file open the c
 This will restore all the dependent nuget packages
 #### Database
 To create the database and necessary tables in mysql go to **Migrations** folder open the command prompt using CMD. Run the command **dotnet ef database update**.
-This will create the database and tables in your MySQL server. In case you are using dotnet core 3.1 version the dotnet ef command will not be available by default.
-Incase dotnet ef is not available run the the command  **dotnet tool install --global dotnet-ef --version 3.1.4** to invoke it.
+This will create the database and tables in your MySQL server. The dotnet ef command is not installed by default.
+If dotnet ef is not available run the command  **dotnet tool install --global dotnet-ef --version 10.0.16** to install it.
 If you are using mysql as a docker container run the command docker run  --name ms -p 3306:3306 -e MYSQL_ROOT_PASSWORD=password mysql 
-###Run The Application
+#### Token signing key
+The JWT signing key is not stored in the repository. Before running the API set the environment variable **AppSettings__TokenOptions__SecretKey** to a random value of at least 32 characters, using only letters, digits and symbols (no spaces or accented letters). The API refuses to start otherwise. Changing the key logs out all users.
+
+This PowerShell command creates a random key and saves it for your Windows account. Open a new terminal afterwards.
+
+    $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Environment]::SetEnvironmentVariable('AppSettings__TokenOptions__SecretKey', [Convert]::ToBase64String($b), 'User')
+
+### Run The Application
 Once the above two steps are done to run the application run **dotnet run** from Demo.API project or if you are in Server folder run
 **dotnet run --project Demo.API**
  
