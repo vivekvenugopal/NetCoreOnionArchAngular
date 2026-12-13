@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, Validators, AbstractControl } from '@angular/forms';
-import { MatDialog, MatTableDataSource, MatDialogRef, MAT_DIALOG_DATA, MatPaginator } from '@angular/material';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatTableDataSource } from '@angular/material/table';
 import { SkillDialogComponent } from './skill-dialog.component';
 import { Employee, SkillSet } from '../../../model/Employee';
 import { ValidatorErrorMessage } from '../../../Shared/Validators/ValidatorErrorMessage';
@@ -19,8 +21,8 @@ import { AlertDialogComponent } from '../../../Shared/PopupDialogs/alert-dialog/
 export class CreateEmployeeComponent implements OnInit {
 
   employeeDetail: Employee;
-  @ViewChild('stepper', { static: false }) stepper;
-  @ViewChild(MatPaginator, { static: false }) paginator: MatPaginator;
+  @ViewChild('stepper') stepper;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
   technology: string;
   skillfromDate: Date;

@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthenticationService } from '@service/authentication.service';
 import { first } from 'rxjs/operators';
 import { AlertDialogComponent } from '@shared/PopupDialogs/alert-dialog/alert-dialog.component';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-login-page',

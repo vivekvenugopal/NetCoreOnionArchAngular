@@ -3,7 +3,7 @@ import { AuthenticationService } from '@service/authentication.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Route } from '@angular/compiler/src/core';
 import { ConfirmationDialogComponent } from '@shared/PopupDialogs/ConfirmDialog/ConfirmationDialog.component';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-Main-Layout',
