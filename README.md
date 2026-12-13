@@ -1,7 +1,7 @@
-# Onion Architecture With .net core webapi, EF Core and Angular UI(Angular Material), MySQL
+# Onion Architecture With .net core webapi, EF Core and Angular UI(Angular Material), PostgreSQL
 This is a project that will help you easily kickstart your .net core project with Onion architecture. The project contains .NET 10 as 
 server side
-with Angular UI using angular material and MySQL as backend. EF Core code first approach is used with Generic Repository And Unit Of Work 
+with Angular UI using angular material and PostgreSQL as backend. EF Core code first approach is used with Generic Repository And Unit Of Work 
 Pattern.
 This sample project has all the UI related validation along with Server side logging, exception handling, authentication and athorization 
 using JWT token handled.
@@ -19,10 +19,10 @@ To get started with the project follow the below steps
 On the main folder which has the solution file (Server/Demo.sln) file open the command prompt using CMD. Run the command **dotnet restore**. 
 This will restore all the dependent nuget packages
 #### Database
-To create the database and necessary tables in mysql go to **Migrations** folder open the command prompt using CMD. Run the command **dotnet ef database update**.
-This will create the database and tables in your MySQL server. The dotnet ef command is not installed by default.
+To create the database and necessary tables in postgresql go to **Migrations** folder open the command prompt using CMD. Run the command **dotnet ef database update**.
+This will create the database and tables in your PostgreSQL server. The dotnet ef command is not installed by default.
 If dotnet ef is not available run the command  **dotnet tool install --global dotnet-ef --version 10.0.16** to install it.
-If you are using mysql as a docker container run the command docker run  --name ms -p 3306:3306 -e MYSQL_ROOT_PASSWORD=password mysql 
+If you are using postgresql as a docker container run the command docker run  --name pg -p 5432:5432 -e POSTGRES_PASSWORD=password postgres 
 #### Token signing key
 The JWT signing key is not stored in the repository. Before running the API set the environment variable **AppSettings__TokenOptions__SecretKey** to a random value of at least 32 characters, using only letters, digits and symbols (no spaces or accented letters). The API refuses to start otherwise. Changing the key logs out all users.
 
