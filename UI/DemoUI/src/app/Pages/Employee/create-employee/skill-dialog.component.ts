@@ -2,7 +2,7 @@ import { Component, OnInit, Inject, ViewChild } from '@angular/core';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatDialogClose, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
-import { FormGroup, FormBuilder,FormControl, Validators, AbstractControl, FormGroupDirective, NgForm } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder,FormControl, Validators, AbstractControl, FormGroupDirective, NgForm } from '@angular/forms';
 import { SkillSet } from '../../../model/Employee';
 import { ValidatorErrorMessage } from '../../../Shared/Validators/ValidatorErrorMessage';
 import { CustomValidators, CrossFieldErrorMatcher } from '../../../Shared/Validators/CustomValidator';
@@ -15,14 +15,14 @@ import { CustomValidators, CrossFieldErrorMatcher } from '../../../Shared/Valida
 })
 export class SkillDialogComponent {
 
-  skillForm: FormGroup;
+  skillForm: UntypedFormGroup;
   Technology: string;
   StartDate: Date;
   EndDate: Date;
   errorMatcher = new CrossFieldErrorMatcher();
   
   
-  constructor(fb: FormBuilder, public dialogRef: MatDialogRef<SkillDialogComponent>,
+  constructor(fb: UntypedFormBuilder, public dialogRef: MatDialogRef<SkillDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: SkillSet) {
     this.Technology = data.Technology;
     this.StartDate = data.StartDate;

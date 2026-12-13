@@ -1,4 +1,4 @@
-import { FormControl, AbstractControl, FormGroup, FormGroupDirective, NgForm } from '@angular/forms'
+import { UntypedFormControl, AbstractControl, UntypedFormGroup, FormGroupDirective, NgForm } from '@angular/forms'
 import { ErrorStateMatcher } from '@angular/material/core';
 
 export class CustomValidators   {
@@ -24,7 +24,7 @@ export class CustomValidators   {
         }
     }
     static dateCompare() {
-        return (group: FormGroup): { [key: string]: any } | null => {
+        return (group: UntypedFormGroup): { [key: string]: any } | null => {
             let firstDate: Date;
             let secondDate: Date;
             let index: number = 0;
@@ -48,7 +48,7 @@ export class CustomValidators   {
 // This class is added from Angular Material for cross field validation
 /** Error when the parent is invalid */
 export class CrossFieldErrorMatcher implements ErrorStateMatcher {
-    isErrorState(control: FormControl | null, form: FormGroupDirective | NgForm | null): boolean {
+    isErrorState(control: UntypedFormControl | null, form: FormGroupDirective | NgForm | null): boolean {
       return control.dirty && form.invalid;
     }
   }

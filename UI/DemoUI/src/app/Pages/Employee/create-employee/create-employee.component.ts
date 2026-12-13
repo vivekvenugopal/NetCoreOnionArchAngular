@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl, Validators, AbstractControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, FormControl, Validators, AbstractControl } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
@@ -31,12 +31,12 @@ export class CreateEmployeeComponent implements OnInit {
   skillsArray: SkillSet[] = [];
 
 
-  basicDetailsFormGroup: FormGroup;
-  PIFormGroup: FormGroup;
+  basicDetailsFormGroup: UntypedFormGroup;
+  PIFormGroup: UntypedFormGroup;
 
   dataSource = new MatTableDataSource<SkillSet>(this.skillsArray);
 
-  constructor(private _formBuilder: FormBuilder, private dialog: MatDialog,
+  constructor(private _formBuilder: UntypedFormBuilder, private dialog: MatDialog,
               private changeDetectorRefs: ChangeDetectorRef, private _router: Router,
               private employeeService: EmployeeService, private route: ActivatedRoute) {
 

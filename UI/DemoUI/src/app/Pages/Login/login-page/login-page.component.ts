@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthenticationService } from '@service/authentication.service';
 import { first } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./login-page.component.css']
 })
 export class LoginPageComponent implements OnInit {
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   loading = false;
   submitted = false;
   returnUrl: string;
@@ -20,7 +20,7 @@ export class LoginPageComponent implements OnInit {
   loginError = '';
 
   constructor(
-    private formBuilder: FormBuilder, private route: ActivatedRoute,
+    private formBuilder: UntypedFormBuilder, private route: ActivatedRoute,
     private router: Router, private dialog: MatDialog, private _authService: AuthenticationService) { }
 
   ngOnInit() {
