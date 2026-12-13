@@ -29,3 +29,8 @@ End with:
 - **Contract:** endpoints and fields used, and any mismatch found
 - **Verified:** commands run and their actual results
 - **Open:** anything unfinished, uncertain or noticed outside the task
+
+## Recording
+The main session records your report in `docs/results/`, which is public. Do not write that file yourself.
+- Start your report with **Status:** done, partial, failed or blocked, and one sentence on the outcome.
+- Put anything that should not be published, such as details of a security weakness, under a last heading named **Private**.

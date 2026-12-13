@@ -52,3 +52,8 @@ Return Markdown in this form, leaving out sections that do not apply:
     ## Open questions
 
 Keep the plan as small as the issue allows. For a trivial fix, say that no plan is needed and why.
+
+## Recording
+The main session records your report in `docs/results/`, which is public. Do not write that file yourself.
+- Start your report with **Status:** done, partial, failed or blocked, and one sentence on the outcome.
+- Put anything that should not be published, such as details of a security weakness, under a last heading named **Private**.

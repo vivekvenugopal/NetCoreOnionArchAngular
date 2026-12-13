@@ -45,6 +45,15 @@ The main session does this:
 6. Run `code-reviewer`, and `security-reviewer` when it applies. Send problems back to the developer agent and review again.
 7. Show the user the result. Commit, push and open a pull request only after they approve, then set `factory:review`.
 
+### Recording results
+Keep one file per issue, `docs/results/<number>-<short-name>.md`. The main session writes it, not the agents.
+- Create it once the plan is approved. Update it as soon as each agent finishes, not at the end.
+- Start with **Overall result**: the status, each acceptance criterion with its result, what was not verified, and what is needed before a release.
+- Then **Steps**, one entry per agent run: the agent, the date, a status of done, partial, failed or blocked, the main results, and problems found. Keep failed and repeated runs.
+- Record only results that were checked, and say who checked them.
+- End with **Found along the way** for problems outside the issue.
+- The repository is public. Leave out secrets, personal data and details of security weaknesses. Write "reported privately" instead, and tell the user in the chat.
+
 If the work cannot continue, set `factory:blocked` and comment with the question. Only the user adds `factory:ready`. Do not post details of security weaknesses in public issues or pull requests.
 
 ## Git
