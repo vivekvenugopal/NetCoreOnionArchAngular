@@ -9,11 +9,6 @@
     "lint": "ng lint"
   },
   "private": true,
-  "overrides": {
-    "ajv-keywords": {
-      "ajv": "^8.8.2"
-    }
-  },
   "dependencies": {
     "@angular/animations": "^21.2.27",
     "@angular/cdk": "^21.2.14",
@@ -34,29 +29,26 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^21.2.33",
-    "@angular-eslint/builder": "12.7.0",
-    "@angular-eslint/eslint-plugin": "12.7.0",
-    "@angular-eslint/eslint-plugin-template": "12.7.0",
-    "@angular-eslint/schematics": "12.7.0",
-    "@angular-eslint/template-parser": "12.7.0",
+    "@angular-eslint/builder": "21.3.1",
+    "@angular-eslint/eslint-plugin": "21.3.1",
+    "@angular-eslint/eslint-plugin-template": "21.3.1",
+    "@angular-eslint/schematics": "21.3.1",
+    "@angular-eslint/template-parser": "21.3.1",
     "@angular/cli": "^21.2.33",
     "@angular/compiler-cli": "^21.2.27",
     "@angular/language-service": "^21.2.27",
     "@types/jasmine": "~3.6.0",
     "@types/node": "^12.11.1",
-    "@typescript-eslint/eslint-plugin": "4.28.2",
-    "@typescript-eslint/parser": "4.28.2",
-    "eslint": "^7.26.0",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-jsdoc": "^37.0.3",
-    "eslint-plugin-prefer-arrow": "^1.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^9.39.5",
     "jasmine-core": "~3.6.0",
     "jasmine-spec-reporter": "~5.0.0",
     "karma": "~6.4.4",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage-istanbul-reporter": "~3.0.2",
     "karma-jasmine": "~4.0.0",
-    "karma-jasmine-html-reporter": "^1.5.0",
+    "karma-jasmine-html-reporter": "1.5.4",
     "typescript": "~5.9.3"
   }
 }
