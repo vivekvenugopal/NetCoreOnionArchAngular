@@ -10,7 +10,7 @@
     padding-left: 20px;
     min-width: 200px;
 }
-.container .mat-drawer .mat-button{
+.container .mat-drawer .mat-mdc-button{
 display:block;
 text-align : left;
 width: 100%;
