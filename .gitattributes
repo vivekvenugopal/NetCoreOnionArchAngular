@@ -1,0 +1,3 @@
+# Git Bash cannot run scripts with Windows line endings.
+scripts/*.sh text eol=lf
+scripts/*.cmd text eol=crlf
