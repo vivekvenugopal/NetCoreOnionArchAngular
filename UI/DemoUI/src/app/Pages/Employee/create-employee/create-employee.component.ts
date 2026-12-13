@@ -19,8 +19,8 @@ import { AlertDialogComponent } from '../../../Shared/PopupDialogs/alert-dialog/
 export class CreateEmployeeComponent implements OnInit {
 
   employeeDetail: Employee;
-  @ViewChild('stepper') stepper;
-  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild('stepper', { static: false }) stepper;
+  @ViewChild(MatPaginator, { static: false }) paginator: MatPaginator;
 
   technology: string;
   skillfromDate: Date;
