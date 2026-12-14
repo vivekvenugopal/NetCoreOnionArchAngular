@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormGroupDirective, UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthenticationService } from '@service/authentication.service';
 import { first } from 'rxjs/operators';
@@ -13,12 +13,15 @@ import { MatDialog } from '@angular/material/dialog';
     standalone: false
 })
 export class LoginPageComponent implements OnInit {
+  @ViewChild(FormGroupDirective) formDirective: FormGroupDirective;
   loginForm: UntypedFormGroup;
   loading = false;
   submitted = false;
   returnUrl: string;
   error = '';
   loginError = '';
+  showPassword = false;
+  currentYear = new Date().getFullYear();
 
   constructor(
     private formBuilder: UntypedFormBuilder, private route: ActivatedRoute,
@@ -47,6 +50,7 @@ export class LoginPageComponent implements OnInit {
       return;
     }
 
+    this.showPassword = false;
     this.loading = true;
     this._authService.login(this.f.username.value, btoa(this.f.password.value))
       .pipe(first())
@@ -61,6 +65,9 @@ export class LoginPageComponent implements OnInit {
   }
   clear() {
     this.loginError = '';
-    this.loginForm.reset();
+    this.showPassword = false;
+    this.submitted = false;
+    // also clears the submitted state, so the "required" messages disappear
+    this.formDirective.resetForm();
   }
 }

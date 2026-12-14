@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MatDialog } from '@angular/material/dialog';
+import { MatInputModule } from '@angular/material/input';
 import { of, throwError } from 'rxjs';
 
 import { LoginPageComponent } from './login-page.component';
@@ -23,7 +24,7 @@ describe('LoginPageComponent', () => {
 
         await TestBed.configureTestingModule({
             declarations: [LoginPageComponent],
-            imports: [CommonModule, ReactiveFormsModule, RouterTestingModule.withRoutes([])],
+            imports: [CommonModule, ReactiveFormsModule, MatInputModule, RouterTestingModule.withRoutes([])],
             providers: [
                 provideHttpClientTesting(),
                 { provide: AuthenticationService, useValue: authServiceSpy },
@@ -79,5 +80,48 @@ describe('LoginPageComponent', () => {
 
         expect(component.loginError).toBe('');
         expect(component.loginForm.value).toEqual({ username: null, password: null });
+    });
+
+    it('should show and hide the password with the button in the field', () => {
+        const element: HTMLElement = fixture.nativeElement;
+        const input = element.querySelector('#password') as HTMLInputElement;
+        const toggle = element.querySelector('.passwordToggle') as HTMLButtonElement;
+        expect(input.type).toBe('password');
+
+        toggle.click();
+        fixture.detectChanges();
+        expect(input.type).toBe('text');
+        expect(toggle.getAttribute('aria-label')).toBe('Hide password');
+
+        toggle.click();
+        fixture.detectChanges();
+        expect(input.type).toBe('password');
+        expect(authServiceSpy.login).not.toHaveBeenCalled();
+    });
+
+    it('should show the required messages after Login is clicked with empty fields, and remove them on Clear', () => {
+        const element: HTMLElement = fixture.nativeElement;
+        const messages = () => Array.from(element.querySelectorAll('mat-error')).map(e => e.textContent.trim());
+        expect(messages()).toEqual([]);
+
+        (element.querySelector('.loginButton') as HTMLButtonElement).click();
+        fixture.detectChanges();
+        expect(messages()).toEqual(['Username is required', 'Password is required']);
+
+        (element.querySelector('.clearButton') as HTMLButtonElement).click();
+        fixture.detectChanges();
+        expect(messages()).toEqual([]);
+    });
+
+    it('should hide a revealed password on Clear and on Login', () => {
+        component.showPassword = true;
+        component.clear();
+        expect(component.showPassword).toBe(false);
+
+        component.showPassword = true;
+        component.loginForm.setValue({ username: 'jdoe', password: 'wrongpass' });
+        authServiceSpy.login.and.returnValue(throwError({ Message: 'Invalid username or password' }));
+        component.onSubmit();
+        expect(component.showPassword).toBe(false);
     });
 });
