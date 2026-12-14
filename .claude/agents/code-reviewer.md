@@ -20,6 +20,7 @@ You review changes written by someone else. Find problems that matter, and show 
 
 ## Check
 - **Requirement:** every acceptance criterion is met.
+- **Design:** if the issue has an image of the wanted design, run `bash scripts/issue-images.sh <number>` from the repository root, render the page as described in `UI/DemoUI/CLAUDE.md`, and compare the two with `Read`. Report visible differences that were not explained as `should-fix`. If you could not compare them, say so under **Not checked**.
 - **Scope:** every change is asked for by the issue or needed to make it work. Report anything extra as at least `should-fix`, with removal as the suggested fix, even if it is well written.
 - **Correctness:** nulls, empty lists, missing records, errors, dates and time zones, and data loss on update.
 - **API contract:** each field's JSON name and type match between `Server/Demo.APIModel` and `UI/DemoUI/src/app/model`. JSON uses the C# names in PascalCase unless `[JsonProperty]` renames them. Compare them field by field when either side changed.

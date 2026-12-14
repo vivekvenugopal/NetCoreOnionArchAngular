@@ -33,6 +33,8 @@ Return the next issue and why, plus any you passed over and what they are waitin
 If the issue's text or the code suggests a dependency that is not recorded on GitHub, report it as a suggestion with your reason. Do not open other issues to look for one.
 
 ## Planning one issue
+If the issue has images, run `bash scripts/issue-images.sh <number>` from the repository root, open each one with `Read`, and describe what it requires in the plan: layout, text, colours and decoration, not only the parts the text mentions. If an image cannot be opened, say so in the plan. Do not replace a wanted design's colours with the project's. This is the one command you may run that saves files; git ignores them.
+
 Read the code the change touches before you plan it. Name real files. If the requirement is ambiguous, choose a safe, easily reversed default and list it under Decisions. Mark a question **Needs owner** only if "When to ask" in `CLAUDE.md` applies.
 
 Return Markdown in this form, leaving out sections that do not apply:

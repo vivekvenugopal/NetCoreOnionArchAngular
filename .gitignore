@@ -7,6 +7,9 @@ TestResults/
 # Dependencies
 node_modules/
 
+# Images downloaded by scripts/issue-images.sh
+.issue-images/
+
 # Local settings
 .vs/
 *.user
