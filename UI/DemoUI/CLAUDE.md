@@ -1,6 +1,6 @@
 # UI
 
-Angular 7.2 with Angular Material, TypeScript 3.2 and RxJS 6.3.
+Angular 21 with Angular Material, TypeScript 5.9 and RxJS 6.6.
 
 ## Commands
 Run from `UI/DemoUI`.
@@ -8,8 +8,6 @@ Run from `UI/DemoUI`.
 - Build: `npm run build`
 - Test: `npm test -- --watch=false`. Without that flag the command never ends.
 - Run: `npm start`, then open http://localhost:4200. It expects the API at http://localhost:5000.
-
-Angular 7 predates current Node versions, so the build may fail on recent ones.
 
 Import with the path aliases: `@model`, `@service`, `@shared` and `@constants`.
 
