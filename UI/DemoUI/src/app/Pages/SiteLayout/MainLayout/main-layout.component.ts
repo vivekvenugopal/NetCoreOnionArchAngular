@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthenticationService } from '@service/authentication.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Route } from '@angular/compiler/src/core';
 import { ConfirmationDialogComponent } from '@shared/PopupDialogs/ConfirmDialog/ConfirmationDialog.component';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-Main-Layout',
-  templateUrl: './main-layout.component.html',
-  styleUrls: ['./main-layout.component.css']
+    selector: 'app-Main-Layout',
+    templateUrl: './main-layout.component.html',
+    styleUrls: ['./main-layout.component.css'],
+    standalone: false
 })
 export class MainLayoutComponent implements OnInit {
 

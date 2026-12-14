@@ -1,9 +1,10 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-confirm-component',
-  templateUrl: './ConfirmationDialog.component.html'
+    selector: 'app-confirm-component',
+    templateUrl: './ConfirmationDialog.component.html',
+    standalone: false
 })
 export class ConfirmationDialogComponent implements OnInit {
   ngOnInit(): void {

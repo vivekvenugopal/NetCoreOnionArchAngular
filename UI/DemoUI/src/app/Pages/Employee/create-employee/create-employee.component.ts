@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl, Validators, AbstractControl } from '@angular/forms';
-import { MatDialog, MatTableDataSource, MatDialogRef, MAT_DIALOG_DATA, MatPaginator } from '@angular/material';
+import { UntypedFormBuilder, UntypedFormGroup, FormControl, Validators, AbstractControl } from '@angular/forms';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatTableDataSource } from '@angular/material/table';
 import { SkillDialogComponent } from './skill-dialog.component';
 import { Employee, SkillSet } from '../../../model/Employee';
 import { ValidatorErrorMessage } from '../../../Shared/Validators/ValidatorErrorMessage';
@@ -12,9 +14,10 @@ import { AlertDialogComponent } from '../../../Shared/PopupDialogs/alert-dialog/
 
 
 @Component({
-  selector: 'app-create-employee',
-  templateUrl: './create-employee.component.html',
-  styleUrls: ['./create-employee.component.css']
+    selector: 'app-create-employee',
+    templateUrl: './create-employee.component.html',
+    styleUrls: ['./create-employee.component.css'],
+    standalone: false
 })
 export class CreateEmployeeComponent implements OnInit {
 
@@ -29,12 +32,12 @@ export class CreateEmployeeComponent implements OnInit {
   skillsArray: SkillSet[] = [];
 
 
-  basicDetailsFormGroup: FormGroup;
-  PIFormGroup: FormGroup;
+  basicDetailsFormGroup: UntypedFormGroup;
+  PIFormGroup: UntypedFormGroup;
 
   dataSource = new MatTableDataSource<SkillSet>(this.skillsArray);
 
-  constructor(private _formBuilder: FormBuilder, private dialog: MatDialog,
+  constructor(private _formBuilder: UntypedFormBuilder, private dialog: MatDialog,
               private changeDetectorRefs: ChangeDetectorRef, private _router: Router,
               private employeeService: EmployeeService, private route: ActivatedRoute) {
 

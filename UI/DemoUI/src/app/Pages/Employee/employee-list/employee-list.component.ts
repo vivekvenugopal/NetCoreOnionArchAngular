@@ -1,14 +1,16 @@
 import { Component, OnInit, SimpleChanges } from '@angular/core';
 import { Employee } from '@model/Employee';
 import { EmployeeService } from '@service/employee.service';
-import { MatTableDataSource, MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 import { ConfirmationDialogComponent } from '../../../Shared/PopupDialogs/ConfirmDialog/ConfirmationDialog.component';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-employee-list',
-  templateUrl: './employee-list.component.html',
-  styleUrls: ['./employee-list.component.css']
+    selector: 'app-employee-list',
+    templateUrl: './employee-list.component.html',
+    styleUrls: ['./employee-list.component.css'],
+    standalone: false
 })
 export class EmployeeListComponent implements OnInit {
 
