@@ -1,39 +1,46 @@
-<div class="outerDiv">
-    <div class="leftPanel">
-        <h1 class="appName">Demo Application</h1>
-        <p class="welcomeLine">Welcome back! Please sign in to continue.</p>
+<div class="loginPage">
+    <div class="brandPanel">
+        <div class="brand">
+            <span class="brandLogo" aria-hidden="true">D</span>
+            <span>Demo Application</span>
+        </div>
+        <div class="welcome">
+            <h1 class="welcomeTitle">Welcome back.</h1>
+            <p class="welcomeText">Sign in to pick up where you left off. Your workspace, settings and recent activity are waiting for you.</p>
+        </div>
+        <div class="copyright">&copy; {{currentYear}} Demo Application</div>
     </div>
-    <div class="rightPanel">
+    <div class="formPanel">
         <mat-card class="loginCard">
+            <h2 class="loginTitle">Login</h2>
+            <p class="loginSubtitle">Enter your credentials to continue.</p>
             <form [formGroup]="loginForm">
-                <div class="form-group">
-                    <label class="fieldLabel">User Name</label>
-                    <mat-form-field class="matFormInput">
-                        <mat-icon matPrefix>person</mat-icon>
-                        <input matInput placeholder="User Name" type="text" formControlName="username" class="form-control"
-                            [ngClass]="{ 'is-invalid': submitted && f.username.errors }" />
-                        <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
-                            <div *ngIf="f.username?.errors?.required">Username is required</div>
-                        </div>
-                    </mat-form-field>
+                <label class="fieldLabel" for="username">User Name</label>
+                <mat-form-field appearance="outline" class="loginField">
+                    <mat-icon matPrefix>person_outline</mat-icon>
+                    <input matInput id="username" placeholder="e.g. jsmith" type="text" formControlName="username"
+                        autocomplete="username" />
+                    <mat-error *ngIf="f.username.errors?.required">Username is required</mat-error>
+                </mat-form-field>
+                <label class="fieldLabel" for="password">Password</label>
+                <mat-form-field appearance="outline" class="loginField">
+                    <mat-icon matPrefix>lock_outline</mat-icon>
+                    <input matInput id="password" placeholder="Enter your password"
+                        [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                        autocomplete="current-password" />
+                    <button type="button" mat-icon-button matSuffix class="passwordToggle"
+                        (click)="showPassword = !showPassword"
+                        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+                        <mat-icon>{{showPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+                    <mat-error *ngIf="f.password.errors?.required">Password is required</mat-error>
+                </mat-form-field>
+                <div class="loginActions">
+                    <button type="submit" class="loginButton" [disabled]="loading" mat-flat-button color="primary"
+                        (click)="onSubmit()">Login</button>
+                    <button type="button" class="clearButton" mat-stroked-button (click)="clear()">Clear</button>
                 </div>
-                <div class="form-group">
-                    <label class="fieldLabel">Password</label>
-                    <mat-form-field class="matFormInput">
-                        <mat-icon matPrefix>lock</mat-icon>
-                        <input matInput placeholder="Password" type="password" formControlName="password"
-                            class="form-control" [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
-                        <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
-                            <div *ngIf="f.password?.errors?.required">Password is required</div>
-                        </div>
-                    </mat-form-field>
-                </div>
-                <div class="form-group loginActions">
-                    <button [disabled]="loading" mat-raised-button color="primary"
-                        (click)="onSubmit()">Login</button>&nbsp;
-                    <button type="button" mat-stroked-button (click)="clear()">Clear</button>
-                </div>
-                <div *ngIf="loginError" class="alert alert-danger" style="color:red">{{loginError}}</div>
+                <div *ngIf="loginError" class="alert alert-danger loginError" role="alert">{{loginError}}</div>
             </form>
         </mat-card>
     </div>

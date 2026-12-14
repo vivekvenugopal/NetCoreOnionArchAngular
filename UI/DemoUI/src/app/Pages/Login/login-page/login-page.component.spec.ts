@@ -80,4 +80,21 @@ describe('LoginPageComponent', () => {
         expect(component.loginError).toBe('');
         expect(component.loginForm.value).toEqual({ username: null, password: null });
     });
+
+    it('should show and hide the password with the button in the field', () => {
+        const element: HTMLElement = fixture.nativeElement;
+        const input = element.querySelector('#password') as HTMLInputElement;
+        const toggle = element.querySelector('.passwordToggle') as HTMLButtonElement;
+        expect(input.type).toBe('password');
+
+        toggle.click();
+        fixture.detectChanges();
+        expect(input.type).toBe('text');
+        expect(toggle.getAttribute('aria-label')).toBe('Hide password');
+
+        toggle.click();
+        fixture.detectChanges();
+        expect(input.type).toBe('password');
+        expect(authServiceSpy.login).not.toHaveBeenCalled();
+    });
 });

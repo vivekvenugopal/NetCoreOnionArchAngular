@@ -19,6 +19,8 @@ export class LoginPageComponent implements OnInit {
   returnUrl: string;
   error = '';
   loginError = '';
+  showPassword = false;
+  currentYear = new Date().getFullYear();
 
   constructor(
     private formBuilder: UntypedFormBuilder, private route: ActivatedRoute,
